@@ -5,7 +5,7 @@
 unsigned long long read_counter(char *name)
 {
     char path[100];
-    unsigned long long bytes;
+    unsigned long long value;
 
     sprintf(path,"/sys/class/net/wlan1/statistics/%s", name);
 
@@ -17,7 +17,7 @@ unsigned long long read_counter(char *name)
     fscanf(fp, "%llu", &bytes);
     fclose(fp);
 
-    return bytes;
+    return value;
 }
 
 int main()

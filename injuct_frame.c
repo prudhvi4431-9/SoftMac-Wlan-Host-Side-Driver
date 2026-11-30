@@ -104,7 +104,7 @@ int main(void)
     /* Inject five DATA frames */
     for (int i = 0; i <100 ; i++) {
 
-        hdr->sequence = htole16(i << 4);
+        hdr->sequence = i << 4;
 
         if (sendto(sock, buffer, total_len, 0,
                    (struct sockaddr *)&addr,
