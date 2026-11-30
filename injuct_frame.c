@@ -26,7 +26,7 @@ int main(void)
     struct ifreq ifr;
     struct sockaddr_ll addr;
 
-    const char *iface = "wlan0";
+    const char *iface = "wlan1";
 
     unsigned char buffer[128] = {0};
 
@@ -36,7 +36,7 @@ int main(void)
         0x00, 0x00, 0x00, 0x00
     };
 
-    const char payload[] = "Hello Dummy SoftMAC WLAN";
+    const char payload[] = "Hello SoftMAC WLAN Driver\0";
 
     struct ieee80211_header *hdr;
 
@@ -102,7 +102,7 @@ int main(void)
 	    sizeof(payload) - 1;
 
     /* Inject five DATA frames */
-    for (int i = 0; i < 100000000; i++) {
+    for (int i = 0; i <1 ; i++) {
 
         hdr->sequence = htole16(i << 4);
 
@@ -115,8 +115,8 @@ int main(void)
         }
 
 
-        printf("DATA frame %d sent\n", i + 1);
-//        sleep(1);
+        printf("DATA frame %d sent | Payload: %s\n", i + 1,payload);
+       // sleep(1);
     }
 
     close(sock);

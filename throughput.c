@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -8,12 +7,12 @@ unsigned long long read_counter(char *name)
     char path[100];
     unsigned long long bytes;
 
-    sprintf(path,"/sys/class/net/wlan0/statistics/%s_bytes", name);
+    sprintf(path,"/sys/class/net/wlan1/statistics/%s", name);
 
     FILE *fp = fopen(path, "r");
 
     if (fp == NULL)
-        return 0;
+	    return 0;
 
     fscanf(fp, "%llu", &bytes);
     fclose(fp);
@@ -23,25 +22,36 @@ unsigned long long read_counter(char *name)
 
 int main()
 {
-    unsigned long long tx1, tx2, rx1, rx2;
+	unsigned long long tx1_bytes, tx2_bytes, rx1_bytes, rx2_bytes;
+	unsigned long long tx1_packets, tx2_packets, rx1_packets, rx2_packets;
 
-    while (1)
-    {
+	while (1)
+	{
 
-        tx1 = read_counter("tx");
-        rx1 = read_counter("rx");
+		tx1_bytes = read_counter("tx_bytes");
+		rx1_bytes = read_counter("rx_bytes");
+		tx1_packets = read_counter("tx_packets");
+		rx1_packets = read_counter("rx_packets");
 
-        sleep(1);
-
-        tx2 = read_counter("tx");
-	rx2 = read_counter("rx");
-	if((tx2-tx1)==0&&(rx2-rx1)==0)
-		continue;
-	printf("TX: %.2f Mbps | RX: %.2f Mbps\n",
-            (tx2 - tx1) * 8.0 / 1000000,
-            (rx2 - rx1) * 8.0 / 1000000);
-    }
+		sleep(1);
+		tx2_bytes = read_counter("tx_bytes");
+		rx2_bytes = read_counter("rx_bytes");
+		tx2_packets = read_counter("tx_packets");
+		rx2_packets = read_counter("rx_packets");
+		if((tx2_bytes-tx1_bytes)==0&&(rx2_bytes-rx1_bytes)==0)
+			continue;
+		if((tx2_packets-tx1_packets)!=(rx2_packets-rx1_packets))
+			continue;
+		printf("-----------------------------------------------------------------------\n");
+		printf("TX packets: %lld | RX packets: %lld \n", tx2_packets-tx1_packets,rx2_packets-rx1_packets);
+		printf("TX bits: %lld bps | RX bits: %lld bps\n",(tx2_bytes - tx1_bytes) * 8,(rx2_bytes - rx1_bytes) * 8.0);
+		printf("TX bytes: %lld Bps | RX bytes: %lld Bps\n",(tx2_bytes - tx1_bytes) ,(rx2_bytes - rx1_bytes) );
+		printf("TX ThroughPut: %.2f Mbps | RX ThroughPut: %.2f Mbps\n",(tx2_bytes - tx1_bytes) * 8.0 / 1000000,(rx2_bytes - rx1_bytes) * 8.0 / 1000000);
+		printf("-----------------------------------------------------------------------\n");
+	}
 
     return 0;
 }
+
+
 
