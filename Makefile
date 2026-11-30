@@ -1,4 +1,4 @@
-obj-m += WHD_main.o
+obj-m += WHD_driver.o
 
 all:
 	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
