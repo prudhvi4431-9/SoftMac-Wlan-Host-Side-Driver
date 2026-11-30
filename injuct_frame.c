@@ -70,7 +70,7 @@ int main(void)
     /* Prepare 802.11 header */
     hdr = (struct ieee80211_header *)(buffer + sizeof(radiotap));
 
-    hdr->frame_control = htole16(0x0008); /* DATA frame */
+    hdr->frame_control = 0x0008; /* DATA frame */
     hdr->duration = 0;
 
     /* Receiver MAC: wlan0 */
@@ -102,7 +102,7 @@ int main(void)
 	    sizeof(payload) - 1;
 
     /* Inject five DATA frames */
-    for (int i = 0; i <1 ; i++) {
+    for (int i = 0; i <100 ; i++) {
 
         hdr->sequence = htole16(i << 4);
 
