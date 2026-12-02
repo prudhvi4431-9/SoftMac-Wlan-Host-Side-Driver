@@ -29,14 +29,12 @@ int main(void)
     const char *iface = "wlan1";
 
     unsigned char buffer[128] = {0};
-
+ const char payload[] = "Hello SoftMAC WLAN Driver\0";
     /* Radiotap header */
     unsigned char radiotap[8] = {
         0x00, 0x00, 0x08, 0x00,
         0x00, 0x00, 0x00, 0x00
     };
-
-    const char payload[] = "Hello SoftMAC WLAN Driver\0";
 
     struct ieee80211_header *hdr;
 
@@ -102,7 +100,7 @@ int main(void)
 	    sizeof(payload) - 1;
 
     /* Inject five DATA frames */
-    for (int i = 0; i <100 ; i++) {
+    for (int i = 0; i <1 ; i++) {
 
         hdr->sequence = i << 4;
 

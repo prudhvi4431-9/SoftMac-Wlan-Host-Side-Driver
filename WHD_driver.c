@@ -130,7 +130,7 @@ static void wlan_transmit(struct ieee80211_hw *hw,
 
     /* Update network device TX statistics */
     if (skb->dev)
-        dev_sw_netstats_tx_add(skb->dev, 1,len);
+	    dev_sw_netstats_tx_add(skb->dev, 1,len);
 
     /* Update driver TX statistics */
     priv->tx_packets++;
@@ -142,8 +142,8 @@ static void wlan_transmit(struct ieee80211_hw *hw,
     /* Report TX completion to mac80211 */
 
     pr_info("WLAN: Reporting TX completion\n");
+    ieee80211_free_txskb(hw, skb);
 
-    ieee80211_tx_status_irqsafe(hw, skb);
 }
 
 /* Configure WLAN hardware */
@@ -278,8 +278,7 @@ static int __init wlan_driver_init(void)
         BIT(NL80211_IFTYPE_MONITOR);
 
     /* Configure supported frequency band */
-    wlan_hw->wiphy->bands[NL80211_BAND_2GHZ] =
-        &wlan_band_2ghz;
+    wlan_hw->wiphy->bands[NL80211_BAND_2GHZ] =&wlan_band_2ghz;
 
     /* Enable monitor interface support */
     ieee80211_hw_set(wlan_hw, WANT_MONITOR_VIF);
