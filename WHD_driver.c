@@ -1,9 +1,6 @@
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
-#include <linux/atomic.h>
-#include <linux/string.h>
-#include <net/cfg80211.h>
 #include <net/mac80211.h>
 
 

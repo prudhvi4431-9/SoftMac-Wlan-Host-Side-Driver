@@ -8,7 +8,6 @@
 #include <net/if.h>
 #include <netpacket/packet.h>
 #include <net/ethernet.h>
-#include <endian.h>
 
 /* IEEE 802.11 three-address header */
 struct ieee80211_header {
